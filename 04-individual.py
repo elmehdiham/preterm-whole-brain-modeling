@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Folder locations: set as environment variables, or edit here
+import os
+DATA_DIR = os.environ.get("DATA_DIR", os.path.abspath("data"))
+PROJECT_DIR = os.environ.get("PROJECT_DIR", os.path.abspath("."))
+FIG_DIR = os.environ.get("FIG_DIR", os.path.join(PROJECT_DIR, "figures"))
 """
 Created on Mon Jun 29 09:39:46 2026
 
@@ -34,7 +39,7 @@ from scipy.stats import ttest_ind
 
 import os 
 
-os.chdir('/home/mahdi/PhD/whole-brain-modeling')
+os.chdir(PROJECT_DIR)
 
 # %% 
 
@@ -48,8 +53,8 @@ from Utilities.synchfunc import Phase_new, phase_coherence
 
 # Import metadata of subjects  
 
-df_term = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-term-subjects.csv')
-df_preterm = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-preterm-subjects.csv')
+df_term = pd.read_csv(DATA_DIR + '/matched-term-subjects.csv')
+df_preterm = pd.read_csv(DATA_DIR + '/matched-preterm-subjects.csv')
 
 # %% 
 
@@ -64,7 +69,7 @@ for index, row in df_preterm.iloc[0:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load SC
-    directory ='/home/mahdi/PhD/Data/1/sc/preterm-born-term-scan'
+    directory =DATA_DIR + '/sc/preterm-born-term-scan'
     filename = directory + '/' + sub + '_sc.mat'
     # SC[index] = loadmat(filename)['sc']
     
@@ -79,7 +84,7 @@ for index, row in df_term.iloc[0:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load SC
-    directory ='/home/mahdi/PhD/Data/1/sc/term-born-term-scan'
+    directory =DATA_DIR + '/sc/term-born-term-scan'
     filename = directory + '/' + sub + '_sc.mat'
     # SC[index] = loadmat(filename)['sc']
     
@@ -117,12 +122,12 @@ for index, row in df_term.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load FC 
-    directory ='/home/mahdi/PhD/Data/1/fc/term-born-term-scan'
+    directory =DATA_DIR + '/fc/term-born-term-scan'
     filename = directory + '/' + sub + '_fc.mat'
     FC_FT[index] = loadmat(filename)['fc']
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal_FT[index] = loadmat(filename)['mean_signal']
     
@@ -131,12 +136,12 @@ for index, row in df_preterm.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load FC 
-    directory ='/home/mahdi/PhD/Data/1/fc/preterm-born-term-scan'
+    directory =DATA_DIR + '/fc/preterm-born-term-scan'
     filename = directory + '/' + sub + '_fc.mat'
     FC_PT[index] = loadmat(filename)['fc']
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal_PT[index] = loadmat(filename)['mean_signal']
     
@@ -450,7 +455,7 @@ for sub in range(5,69):
 
 # %% 
 
-filename = '/home/mahdi/PhD/whole-brain-modeling/simulation_results/indiv-models/df_sum.csv'
+filename = PROJECT_DIR + '/simulation_results/indiv-models/df_sum.csv'
 df_old= pd.read_csv(filename)
 
 # %% 
@@ -558,7 +563,7 @@ df.to_csv(filename, index=False)
 
 # %% 
 
-filename = '/home/mahdi/PhD/whole-brain-modeling/simulation_results/indiv-models-GG/df_sum.csv'
+filename = PROJECT_DIR + '/simulation_results/indiv-models-GG/df_sum.csv'
 df = pd.read_csv(filename)
 
 # %% 
@@ -875,7 +880,7 @@ df_GG.to_csv(filename, index=False)
 
 
 # %%%
-df_preterm = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-preterm-subjects.csv')
+df_preterm = pd.read_csv(DATA_DIR + '/matched-preterm-subjects.csv')
 
 # %% 
 
@@ -1094,7 +1099,7 @@ ax[1].text(
 fig.show()
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM4/imgA.tiff",
+    FIG_DIR + '/CM4/imgA.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1110,7 +1115,7 @@ fig.savefig(
 # %% 
 
 
-filename = "/home/mahdi/Documents/data r3 dhcp behavior/bsid_iii01.txt"
+filename = DATA_DIR + '/bsid_iii01.txt'
 
 data = pd.read_csv(filename, sep="\t")
 
@@ -1295,7 +1300,7 @@ ax.text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM4/imgB.tiff",
+    FIG_DIR + '/CM4/imgB.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1310,11 +1315,11 @@ fig.savefig(
 
 # %% 
 
-df_preterm = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-preterm-subjects.csv')
+df_preterm = pd.read_csv(DATA_DIR + '/matched-preterm-subjects.csv')
 
 # %%
 
-filename = '/home/mahdi/PhD/whole-brain-modeling/simulation_results/indiv-models-GG-1.4-avg'
+filename = PROJECT_DIR + '/simulation_results/indiv-models-GG-1.4-avg'
 
 df = pd.read_csv(filename +'/df_sum.csv')
 
@@ -1550,7 +1555,7 @@ ax[1].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM4/imgC.tiff",
+    FIG_DIR + '/CM4/imgC.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1563,7 +1568,7 @@ fig.savefig(
 # %% 
 
 
-filename = "/home/mahdi/Documents/data r3 dhcp behavior/bsid_iii01.txt"
+filename = DATA_DIR + '/bsid_iii01.txt'
 
 data = pd.read_csv(filename, sep="\t")
 
@@ -1742,7 +1747,7 @@ ax.text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM4/imgD.tiff",
+    FIG_DIR + '/CM4/imgD.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1776,7 +1781,7 @@ import os
 # 2 - save
 
 
-os.chdir('/home/mahdi/Desktop/figs/fig4-behavioral')
+os.chdir(FIG_DIR + '/fig4-behavioral')
 
 from PIL import Image
 
@@ -1817,7 +1822,7 @@ import os
 # 2 - save
 
 
-os.chdir('/home/mahdi/Desktop/figs/test4')
+os.chdir(FIG_DIR + '/test4')
 
 from PIL import Image
 
@@ -1858,7 +1863,7 @@ new_img.show()
 # 2 - save
 
 
-os.chdir('/home/mahdi/Desktop/figs/CM4')
+os.chdir(FIG_DIR + '/CM4')
 
 from PIL import Image
 

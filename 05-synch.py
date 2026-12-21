@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Folder locations: set as environment variables, or edit here
+import os
+DATA_DIR = os.environ.get("DATA_DIR", os.path.abspath("data"))
+PROJECT_DIR = os.environ.get("PROJECT_DIR", os.path.abspath("."))
+FIG_DIR = os.environ.get("FIG_DIR", os.path.join(PROJECT_DIR, "figures"))
 """
 Created on Wed Mar 25 15:46:44 2026
 
@@ -41,7 +46,7 @@ from Utilities import StatisticalSignificance as stsg
 
 # %% 
 
-os.chdir('/home/mahdi/PhD/whole-brain-modeling')
+os.chdir(PROJECT_DIR)
 
 
 # %% 
@@ -438,7 +443,7 @@ ax[0].text(
 
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM5/imgB.tiff",
+    FIG_DIR + '/CM5/imgB.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -838,7 +843,7 @@ fig.show()
 
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM5/imgC.tiff",
+    FIG_DIR + '/CM5/imgC.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -851,8 +856,8 @@ fig.savefig(
 # Add FT vs PT 
 # Import metadata of subjects  
 
-df_term = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-term-subjects.csv')
-df_preterm = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-preterm-subjects.csv')
+df_term = pd.read_csv(DATA_DIR + '/matched-term-subjects.csv')
+df_preterm = pd.read_csv(DATA_DIR + '/matched-preterm-subjects.csv')
 
 # %% 
 
@@ -867,7 +872,7 @@ for index, row in df_term.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal[0, index] = loadmat(filename)['mean_signal']
     
@@ -877,7 +882,7 @@ for index, row in df_preterm.iloc[:69].iterrows():
 
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal[1, index] = loadmat(filename)['mean_signal']
 
@@ -1272,7 +1277,7 @@ ax[0].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM5/imgA.tiff",
+    FIG_DIR + '/CM5/imgA.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1287,7 +1292,7 @@ fig.savefig(
 
 
 
-os.chdir('/home/mahdi/Desktop/figs/fig2')
+os.chdir(FIG_DIR + '/fig2')
 
 from PIL import Image
 
@@ -1314,7 +1319,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/test5')
+os.chdir(FIG_DIR + '/test5')
 
 from PIL import Image
 
@@ -1343,7 +1348,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/CM5')
+os.chdir(FIG_DIR + '/CM5')
 
 from PIL import Image
 
@@ -1379,7 +1384,7 @@ new_img.save(
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/test5')
+os.chdir(FIG_DIR + '/test5')
 
 from PIL import Image
 
@@ -1411,7 +1416,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/CM5')
+os.chdir(FIG_DIR + '/CM5')
 
 from PIL import Image
 

@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Folder locations: set as environment variables, or edit here
+import os
+DATA_DIR = os.environ.get("DATA_DIR", os.path.abspath("data"))
+PROJECT_DIR = os.environ.get("PROJECT_DIR", os.path.abspath("."))
+FIG_DIR = os.environ.get("FIG_DIR", os.path.join(PROJECT_DIR, "figures"))
 """
 Created on Thu Mar 26 17:18:21 2026
 
@@ -51,8 +56,8 @@ def fisher_z(fc, eps=1e-7):
 
 # Import metadata of subjects  
 
-df_term = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-term-subjects.csv')
-df_preterm = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-preterm-subjects.csv')
+df_term = pd.read_csv(DATA_DIR + '/matched-term-subjects.csv')
+df_preterm = pd.read_csv(DATA_DIR + '/matched-preterm-subjects.csv')
 
 # %% 
 
@@ -64,7 +69,7 @@ for index, row in df_term.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal[0, index] = loadmat(filename)['mean_signal']
     
@@ -74,7 +79,7 @@ for index, row in df_preterm.iloc[:69].iterrows():
 
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal[1, index] = loadmat(filename)['mean_signal']
 
@@ -439,7 +444,7 @@ ax.text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM6/imgE.tiff",
+    FIG_DIR + '/CM6/imgE.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -742,7 +747,7 @@ for seed in [903]:
 
 # %% 
 
-directory = '/home/mahdi/PhD/whole-brain-modeling/simulation_results'
+directory = PROJECT_DIR + '/simulation_results'
 df_sw = pd.read_csv(directory + '/k-linspace-69plusdf_sw_KK.csv')
 # %% 
 
@@ -1011,7 +1016,7 @@ ax.text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM6/imgF.tiff",
+    FIG_DIR + '/CM6/imgF.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1288,7 +1293,7 @@ for seed in seed_values[:1]:
 # df_sw.to_csv(directory+'df_swGGratio.csv')
 
 # %% 
-directory = '/home/mahdi/PhD/whole-brain-modeling/simulation_results'
+directory = PROJECT_DIR + '/simulation_results'
 df_sw = pd.read_csv(directory+'/gg-linspace-69plus+df_swGGratio.csv')
 
 # %% 
@@ -1584,7 +1589,7 @@ ax.text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM6/imgG.tiff",
+    FIG_DIR + '/CM6/imgG.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1678,7 +1683,7 @@ reject, pvals_corrected, _, _ = multipletests(p_vals, alpha=0.05, method='fdr_bh
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/fig-graph/')
+os.chdir(FIG_DIR + '/fig-graph/')
 
 from PIL import Image
 
@@ -1705,7 +1710,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/fig-graph/')
+os.chdir(FIG_DIR + '/fig-graph/')
 
 from PIL import Image
 
@@ -1731,7 +1736,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/suppl-fig1/')
+os.chdir(FIG_DIR + '/suppl-fig1/')
 
 from PIL import Image
 
@@ -1764,7 +1769,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/suppl-fig1/')
+os.chdir(FIG_DIR + '/suppl-fig1/')
 
 from PIL import Image
 
@@ -1794,7 +1799,7 @@ new_img.show()
 
 # new plot : 
 
-os.chdir('/home/mahdi/Desktop/figs/test6/')
+os.chdir(FIG_DIR + '/test6/')
 
 from PIL import Image
 
@@ -1830,7 +1835,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/test6')
+os.chdir(FIG_DIR + '/test6')
 
 from PIL import Image
 
@@ -1858,7 +1863,7 @@ new_img.show()
 
 # new plot : 
 
-os.chdir('/home/mahdi/Desktop/figs/CM6/')
+os.chdir(FIG_DIR + '/CM6/')
 
 from PIL import Image
 
@@ -1902,7 +1907,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/CM6')
+os.chdir(FIG_DIR + '/CM6')
 
 from PIL import Image
 

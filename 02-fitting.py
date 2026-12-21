@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Folder locations: set as environment variables, or edit here
+import os
+DATA_DIR = os.environ.get("DATA_DIR", os.path.abspath("data"))
+PROJECT_DIR = os.environ.get("PROJECT_DIR", os.path.abspath("."))
+FIG_DIR = os.environ.get("FIG_DIR", os.path.join(PROJECT_DIR, "figures"))
 """
 Created on Tue Apr  7 13:14:13 2026
 
@@ -33,7 +38,7 @@ from scipy.stats import ttest_ind
 
 import os 
 
-os.chdir('/home/mahdi/PhD/whole-brain-modeling')
+os.chdir(PROJECT_DIR)
 
 # %% 
 
@@ -348,7 +353,7 @@ ax[0].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM2/imgA.tiff",
+    FIG_DIR + '/CM2/imgA.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -814,7 +819,7 @@ ax[0].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM2/imgB.tiff",
+    FIG_DIR + '/CM2/imgB.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1104,7 +1109,7 @@ ax[0].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM2/imgC.tiff",
+    FIG_DIR + '/CM2/imgC.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1393,7 +1398,7 @@ ax[0].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM2/imgD.tiff",
+    FIG_DIR + '/CM2/imgD.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1405,7 +1410,7 @@ fig.savefig(
 # 2 - save
 
 
-os.chdir('/home/mahdi/Desktop/figs/fig1+')
+os.chdir(FIG_DIR + '/fig1+')
 
 from PIL import Image
 
@@ -1507,7 +1512,7 @@ ax.set_xlim([-2,65])
 # %% 
 
 
-os.chdir('/home/mahdi/Desktop/figs/fig1')
+os.chdir(FIG_DIR + '/fig1')
 
 from PIL import Image
 
@@ -1540,7 +1545,7 @@ new_img.show()
 # %% 
 
 
-os.chdir('/home/mahdi/Desktop/figs/fig1')
+os.chdir(FIG_DIR + '/fig1')
 
 from PIL import Image
 
@@ -1571,7 +1576,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/CM2')
+os.chdir(FIG_DIR + '/CM2')
 
 from PIL import Image
 
@@ -1610,7 +1615,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/CM2')
+os.chdir(FIG_DIR + '/CM2')
 
 from PIL import Image
 

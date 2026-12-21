@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Folder locations: set as environment variables, or edit here
+import os
+DATA_DIR = os.environ.get("DATA_DIR", os.path.abspath("data"))
+PROJECT_DIR = os.environ.get("PROJECT_DIR", os.path.abspath("."))
+FIG_DIR = os.environ.get("FIG_DIR", os.path.join(PROJECT_DIR, "figures"))
 """
 Created on Mon Nov 10 23:09:47 2025
 
@@ -34,7 +39,7 @@ from scipy.stats import ttest_ind
 
 import os 
 
-os.chdir('/home/mahdi/PhD/whole-brain-modeling')
+os.chdir(PROJECT_DIR)
 
 # %% 
 
@@ -47,8 +52,8 @@ from Utilities.synchfunc import Phase_new, phase_coherence
 
 # Import metadata of subjects  
 
-df_term = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-term-subjects.csv')
-df_preterm = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-preterm-subjects.csv')
+df_term = pd.read_csv(DATA_DIR + '/matched-term-subjects.csv')
+df_preterm = pd.read_csv(DATA_DIR + '/matched-preterm-subjects.csv')
 
 # %% 
 
@@ -61,7 +66,7 @@ for index, row in df_preterm.iloc[0:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load SC
-    directory ='/home/mahdi/PhD/Data/1/sc/preterm-born-term-scan'
+    directory =DATA_DIR + '/sc/preterm-born-term-scan'
     filename = directory + '/' + sub + '_sc.mat'
     # SC[index] = loadmat(filename)['sc']
     
@@ -93,12 +98,12 @@ for index, row in df_term.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load FC 
-    directory ='/home/mahdi/PhD/Data/1/fc/term-born-term-scan'
+    directory =DATA_DIR + '/fc/term-born-term-scan'
     filename = directory + '/' + sub + '_fc.mat'
     FC_FT[index] = loadmat(filename)['fc']
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal_FT[index] = loadmat(filename)['mean_signal']
     
@@ -107,12 +112,12 @@ for index, row in df_preterm.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load FC 
-    directory ='/home/mahdi/PhD/Data/1/fc/preterm-born-term-scan'
+    directory =DATA_DIR + '/fc/preterm-born-term-scan'
     filename = directory + '/' + sub + '_fc.mat'
     FC_PT[index] = loadmat(filename)['fc']
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal_PT[index] = loadmat(filename)['mean_signal']
     
@@ -902,7 +907,7 @@ fig.show()
 
 # Save the images 
 
-os.chdir('/home/mahdi/Desktop/figs/suppl-fig00')
+os.chdir(FIG_DIR + '/suppl-fig00')
 
 from PIL import Image
 
@@ -930,7 +935,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/PhD/whole-brain-modeling')
+os.chdir(PROJECT_DIR)
 
 # %% 
 
@@ -1198,7 +1203,7 @@ ax.text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM5/fig-synch.tiff",
+    FIG_DIR + '/CM5/fig-synch.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1377,7 +1382,7 @@ fig.tight_layout()
 fig.show()
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM5/fig-meta.tiff",
+    FIG_DIR + '/CM5/fig-meta.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1386,7 +1391,7 @@ fig.savefig(
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/suppl-fig01')
+os.chdir(FIG_DIR + '/suppl-fig01')
 
 from PIL import Image
 
@@ -1413,7 +1418,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/test5')
+os.chdir(FIG_DIR + '/test5')
 
 from PIL import Image
 
@@ -1442,7 +1447,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/CM5')
+os.chdir(FIG_DIR + '/CM5')
 
 from PIL import Image
 

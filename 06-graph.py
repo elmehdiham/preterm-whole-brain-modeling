@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Folder locations: set as environment variables, or edit here
+import os
+DATA_DIR = os.environ.get("DATA_DIR", os.path.abspath("data"))
+PROJECT_DIR = os.environ.get("PROJECT_DIR", os.path.abspath("."))
+FIG_DIR = os.environ.get("FIG_DIR", os.path.join(PROJECT_DIR, "figures"))
 """
 Created on Wed Mar 25 20:51:05 2026
 
@@ -56,8 +61,8 @@ def fisher_z(fc, eps=1e-7):
 
 # Import metadata of subjects  
 
-df_term = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-term-subjects.csv')
-df_preterm = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-preterm-subjects.csv')
+df_term = pd.read_csv(DATA_DIR + '/matched-term-subjects.csv')
+df_preterm = pd.read_csv(DATA_DIR + '/matched-preterm-subjects.csv')
 
 # %% 
 
@@ -72,7 +77,7 @@ for index, row in df_term.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal[0, index] = loadmat(filename)['mean_signal']
     
@@ -82,7 +87,7 @@ for index, row in df_preterm.iloc[:69].iterrows():
 
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal[1, index] = loadmat(filename)['mean_signal']
 
@@ -497,7 +502,7 @@ ax.text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM6/imgA.tiff",
+    FIG_DIR + '/CM6/imgA.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -649,7 +654,7 @@ ax.text(
 
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM6/imgB.tiff",
+    FIG_DIR + '/CM6/imgB.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1615,7 +1620,7 @@ ax[1].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM6/imgC.tiff",
+    FIG_DIR + '/CM6/imgC.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -2551,7 +2556,7 @@ ax[1].text(
 
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM6/imgD.tiff",
+    FIG_DIR + '/CM6/imgD.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -2583,7 +2588,7 @@ for rng in range(2,5):
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/fig-graph/')
+os.chdir(FIG_DIR + '/fig-graph/')
 
 from PIL import Image
 
@@ -2611,7 +2616,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/suppl-fig1/')
+os.chdir(FIG_DIR + '/suppl-fig1/')
 
 from PIL import Image
 
@@ -2651,7 +2656,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/test6/')
+os.chdir(FIG_DIR + '/test6/')
 
 from PIL import Image
 
@@ -2685,7 +2690,7 @@ new_img.show()
 
 #%% 
 
-os.chdir('/home/mahdi/Desktop/figs/CM6/')
+os.chdir(FIG_DIR + '/CM6/')
 
 from PIL import Image
 

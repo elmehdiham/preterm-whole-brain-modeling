@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Folder locations: set as environment variables, or edit here
+import os
+DATA_DIR = os.environ.get("DATA_DIR", os.path.abspath("data"))
+PROJECT_DIR = os.environ.get("PROJECT_DIR", os.path.abspath("."))
+FIG_DIR = os.environ.get("FIG_DIR", os.path.join(PROJECT_DIR, "figures"))
 """
 Created on Fri Mar 27 16:38:07 2026
 
@@ -43,8 +48,8 @@ from sklearn.linear_model import LinearRegression
 # %% 
 # Import metadata of subjects  
 
-df_term = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-term-subjects.csv')
-df_preterm = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-preterm-subjects.csv')
+df_term = pd.read_csv(DATA_DIR + '/matched-term-subjects.csv')
+df_preterm = pd.read_csv(DATA_DIR + '/matched-preterm-subjects.csv')
 
 
 
@@ -62,12 +67,12 @@ for index, row in df_term.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load FC 
-    directory ='/home/mahdi/PhD/Data/1/fc/term-born-term-scan'
+    directory =DATA_DIR + '/fc/term-born-term-scan'
     filename = directory + '/' + sub + '_fc.mat'
     FC_FT[index] = loadmat(filename)['fc']
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal_FT[index] = loadmat(filename)['mean_signal']
     
@@ -76,12 +81,12 @@ for index, row in df_preterm.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load FC 
-    directory ='/home/mahdi/PhD/Data/1/fc/preterm-born-term-scan'
+    directory =DATA_DIR + '/fc/preterm-born-term-scan'
     filename = directory + '/' + sub + '_fc.mat'
     FC_PT[index] = loadmat(filename)['fc']
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal_PT[index] = loadmat(filename)['mean_signal']
     
@@ -585,7 +590,7 @@ ax[0].text(
 
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM7/imgA.tiff",
+    FIG_DIR + '/CM7/imgA.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -741,7 +746,7 @@ ax[0].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM7/imgC.tiff",
+    FIG_DIR + '/CM7/imgC.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -899,7 +904,7 @@ ax[0].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM7/imgD.tiff",
+    FIG_DIR + '/CM7/imgD.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -953,7 +958,7 @@ fig.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/fig4/')
+os.chdir(FIG_DIR + '/fig4/')
 
 from PIL import Image
 
@@ -986,25 +991,25 @@ new_img.show()
 
 # %% 
 # Save the centers 
-directory =  '/home/mahdi/PhD/whole-brain-modeling/leida-results'
+directory =  PROJECT_DIR + '/leida-results'
 filename = '/centers.npy'
 np.save(directory+filename, centers) 
 
 # %% 
-directory =  '/home/mahdi/PhD/whole-brain-modeling/leida-results'
+directory =  PROJECT_DIR + '/leida-results'
 
 filename = '/df_meanDT.csv'
 df_meanDT.to_csv(directory+filename, index=False) 
 
 # %% 
 
-directory =  '/home/mahdi/PhD/whole-brain-modeling/leida-results'
+directory =  PROJECT_DIR + '/leida-results'
 
 filename = '/df_FO.csv'
 df_FO.to_csv(directory+filename, index=False) 
 
 # %% 
-directory =  '/home/mahdi/PhD/whole-brain-modeling/leida-results'
+directory =  PROJECT_DIR + '/leida-results'
 
 filename = '/df_FO.csv'
 
@@ -1012,7 +1017,7 @@ df_F0 = pd.read_csv(directory+filename)
 
 # %% 
 
-directory =  '/home/mahdi/PhD/whole-brain-modeling/leida-results'
+directory =  PROJECT_DIR + '/leida-results'
 
 filename = '/df_meanDT.csv'
 
@@ -1084,7 +1089,7 @@ for sub in range(69):
 
 # %% 
 
-directory =  '/home/mahdi/PhD/whole-brain-modeling/leida-results'
+directory =  PROJECT_DIR + '/leida-results'
 filename = '/centers.npy'
 centers = np.load(directory+filename) 
 
@@ -1721,7 +1726,7 @@ ax[0].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM8/imgB.tiff",
+    FIG_DIR + '/CM8/imgB.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1731,7 +1736,7 @@ fig.savefig(
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/fig5/')
+os.chdir(FIG_DIR + '/fig5/')
 
 from PIL import Image
 
@@ -1943,7 +1948,7 @@ for sub in range(69):
 
 # %% 
 
-directory =  '/home/mahdi/PhD/whole-brain-modeling/leida-results'
+directory =  PROJECT_DIR + '/leida-results'
 filename = '/centers.npy'
 centers = np.load(directory+filename) 
 
@@ -2584,7 +2589,7 @@ ax[0].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM8/imgE.tiff",
+    FIG_DIR + '/CM8/imgE.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -2596,7 +2601,7 @@ fig.savefig(
 # %% 
 
 
-os.chdir('/home/mahdi/Desktop/figs/figs-leida/')
+os.chdir(FIG_DIR + '/figs-leida/')
 
 from PIL import Image
 
@@ -2634,7 +2639,7 @@ new_img.show()
 
 # new plot 
 
-os.chdir('/home/mahdi/Desktop/figs/test8/')
+os.chdir(FIG_DIR + '/test8/')
 
 from PIL import Image
 
@@ -2674,7 +2679,7 @@ new_img.show()
 
 # new plot 
 
-os.chdir('/home/mahdi/Desktop/figs/CM8/')
+os.chdir(FIG_DIR + '/CM8/')
 
 from PIL import Image
 
@@ -2822,7 +2827,7 @@ ax.text(2.2,-0.2, "Gyri-to-gyri Coupling", size=25)
 # %% 
 
 
-os.chdir('/home/mahdi/Desktop/figs/fig4/')
+os.chdir(FIG_DIR + '/fig4/')
 
 from PIL import Image
 
@@ -2937,7 +2942,7 @@ ax[0].set_title('Normalized Global \n Synchrony')
 # %% 
 
 
-os.chdir('/home/mahdi/Desktop/figs/fig4/')
+os.chdir(FIG_DIR + '/fig4/')
 
 from PIL import Image
 
@@ -2966,7 +2971,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/test7/')
+os.chdir(FIG_DIR + '/test7/')
 
 from PIL import Image
 
@@ -3076,7 +3081,7 @@ ax[0].text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM7/imgB.tiff",
+    FIG_DIR + '/CM7/imgB.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -3085,7 +3090,7 @@ fig.savefig(
 
 #%% 
 
-os.chdir('/home/mahdi/Desktop/figs/CM7/')
+os.chdir(FIG_DIR + '/CM7/')
 
 from PIL import Image
 

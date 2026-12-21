@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Folder locations: set as environment variables, or edit here
+import os
+DATA_DIR = os.environ.get("DATA_DIR", os.path.abspath("data"))
+PROJECT_DIR = os.environ.get("PROJECT_DIR", os.path.abspath("."))
+FIG_DIR = os.environ.get("FIG_DIR", os.path.join(PROJECT_DIR, "figures"))
 """
 Created on Wed Jun 24 13:54:13 2026
 
@@ -34,7 +39,7 @@ from scipy.stats import ttest_ind
 
 import os 
 
-os.chdir('/home/mahdi/PhD/whole-brain-modeling')
+os.chdir(PROJECT_DIR)
 
 # %% 
 
@@ -48,8 +53,8 @@ from Utilities.synchfunc import Phase_new, phase_coherence
 
 # Import metadata of subjects  
 
-df_term = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-term-subjects.csv')
-df_preterm = pd.read_csv('/home/mahdi/PhD/preterm_gyri_sucli/matched-preterm-subjects.csv')
+df_term = pd.read_csv(DATA_DIR + '/matched-term-subjects.csv')
+df_preterm = pd.read_csv(DATA_DIR + '/matched-preterm-subjects.csv')
 
 # %% 
 
@@ -64,7 +69,7 @@ for index, row in df_preterm.iloc[0:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load SC
-    directory ='/home/mahdi/PhD/Data/1/sc/preterm-born-term-scan'
+    directory =DATA_DIR + '/sc/preterm-born-term-scan'
     filename = directory + '/' + sub + '_sc.mat'
     # SC[index] = loadmat(filename)['sc']
     
@@ -79,7 +84,7 @@ for index, row in df_term.iloc[0:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load SC
-    directory ='/home/mahdi/PhD/Data/1/sc/term-born-term-scan'
+    directory =DATA_DIR + '/sc/term-born-term-scan'
     filename = directory + '/' + sub + '_sc.mat'
     # SC[index] = loadmat(filename)['sc']
     
@@ -117,12 +122,12 @@ for index, row in df_term.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load FC 
-    directory ='/home/mahdi/PhD/Data/1/fc/term-born-term-scan'
+    directory =DATA_DIR + '/fc/term-born-term-scan'
     filename = directory + '/' + sub + '_fc.mat'
     FC_FT[index] = loadmat(filename)['fc']
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal_FT[index] = loadmat(filename)['mean_signal']
     
@@ -131,12 +136,12 @@ for index, row in df_preterm.iloc[:69].iterrows():
     sub = 'sub-' + row.participant_id + '_ses-' + str(row.session_id)
 
     # Load FC 
-    directory ='/home/mahdi/PhD/Data/1/fc/preterm-born-term-scan'
+    directory =DATA_DIR + '/fc/preterm-born-term-scan'
     filename = directory + '/' + sub + '_fc.mat'
     FC_PT[index] = loadmat(filename)['fc']
 
     # Load BOLD signal 
-    directory ='/media/mahdi/drive2/mahdi/C/mean_signals2'
+    directory =DATA_DIR + '/mean_signals'
     filename = directory + '/' + sub + '_mean_signal.mat'
     BOLD_signal_PT[index] = loadmat(filename)['mean_signal']
     
@@ -499,7 +504,7 @@ ax.text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM3/imgA.tiff",
+    FIG_DIR + '/CM3/imgA.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -642,7 +647,7 @@ ax.text(
 )
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM3/imgB.tiff",
+    FIG_DIR + '/CM3/imgB.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -838,7 +843,7 @@ ax.text(
 fig.show()
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM3/imgC.tiff",
+    FIG_DIR + '/CM3/imgC.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1035,7 +1040,7 @@ ax.text(
 fig.show()
 
 fig.savefig(
-    "/home/mahdi/Desktop/figs/CM3/imgD.tiff",
+    FIG_DIR + '/CM3/imgD.tiff',
     format="tiff",
     dpi=600,
     bbox_inches="tight",
@@ -1080,7 +1085,7 @@ d_ss
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/figs-coupling')
+os.chdir(FIG_DIR + '/figs-coupling')
 
 from PIL import Image
 
@@ -1111,7 +1116,7 @@ new_img.show()
 
 # %% 
 
-os.chdir('/home/mahdi/Desktop/figs/test3')
+os.chdir(FIG_DIR + '/test3')
 
 from PIL import Image
 fig, ax = plt.subplots( figsize=(5,5))
@@ -1145,7 +1150,7 @@ new_img.show()
 
 
 # %% 
-os.chdir('/home/mahdi/Desktop/figs/CM3')
+os.chdir(FIG_DIR + '/CM3')
 
 from PIL import Image
 fig, ax = plt.subplots( figsize=(5,5))
